@@ -1,0 +1,64 @@
+dataset: superstore_orders
+version: 1.0.0
+description: Order-level sales data for the BI dashboard (public Superstore sample, 2014-2017)
+
+owner:
+  producer: Nityanand Chakravarty (Data Analyst Intern)
+  consumer: BI Dashboard
+
+# DRAFT: ye SLA numbers proposal hain, kisi ne approve nahi kiye
+sla:
+  freshness: "Refreshed monthly"
+  completeness_min_pct: 99.5
+  row_id_unique_pct: 100
+  valid_rows_min_pct: 99.9
+  on_failure: "Producer fixes the data and notifies consumer within 1 working day"
+
+fields:
+  - { name: Row ID, type: integer, required: true, unique: true }
+  - { name: Order ID, type: string, required: true }
+  - { name: Order Date, type: date, format: M/D/YYYY, required: true }
+  - {
+      name: Ship Date,
+      type: date,
+      format: M/D/YYYY,
+      required: true,
+      rule: "Ship Date >= Order Date",
+    }
+  - {
+      name: Ship Mode,
+      type: string,
+      allowed: [Standard Class, Second Class, First Class, Same Day],
+    }
+  - {
+      name: Customer ID,
+      type: string,
+      required: true,
+      pii: true,
+      classification: confidential,
+    }
+  - {
+      name: Customer Name,
+      type: string,
+      required: true,
+      pii: true,
+      classification: confidential,
+    }
+  - { name: Segment, type: string, allowed: [Consumer, Corporate, Home Office] }
+  - { name: Country, type: string }
+  - { name: City, type: string, pii: true, classification: internal }
+  - { name: State, type: string }
+  - { name: Postal Code, type: integer, pii: true, classification: internal }
+  - { name: Region, type: string, allowed: [Central, East, South, West] }
+  - { name: Product ID, type: string, required: true }
+  - {
+      name: Category,
+      type: string,
+      allowed: [Furniture, Office Supplies, Technology],
+    }
+  - { name: Sub-Category, type: string }
+  - { name: Product Name, type: string }
+  - { name: Sales, type: float, minimum: 0 }
+  - { name: Quantity, type: integer, minimum: 1 }
+  - { name: Discount, type: float, minimum: 0, maximum: 1 }
+  - { name: Profit, type: float }
